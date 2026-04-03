@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "complaint": {
+      "title": "Complaint",
+      "description": "A complaint submitted by a student.",
+      "type": "object",
+      "properties": {
+        "complaint_id": { "type": "string" },
+        "student_name": { "type": "string" },
+        "student_email": { "type": "string" },
+        "student_photo": { "type": "string" },
+        "student_uid": { "type": "string" },
+        "department": { 
+          "type": "string",
+          "enum": ["Food & Canteen", "Academics", "Surroundings & Campus", "Faculty", "Health & Medical", "Transport"]
+        },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "attachment_url": { "type": "string" },
+        "attachment_type": { "type": "string" },
+        "status": { 
+          "type": "string",
+          "enum": ["pending", "resolved", "rejected"]
+        },
+        "is_anonymous": { "type": "boolean" },
+        "admin_remark": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "resolved_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["student_uid", "department", "title", "description", "status", "created_at"]
+    },
+    "user": {
+      "title": "User",
+      "description": "An admin user.",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "password": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin"] }
+      },
+      "required": ["email", "password", "role"]
+    }
+  },
+  "firestore": {
+    "complaints": {
+      "schema": { "$ref": "complaint" },
+      "description": "Collection of student complaints."
+    },
+    "users": {
+      "schema": { "$ref": "user" },
+      "description": "Collection of admin users."
+    }
+  }
+}

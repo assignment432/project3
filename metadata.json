@@ -1,0 +1,5 @@
+{
+  "name": "College Complaint Management System",
+  "description": "A comprehensive portal for students to submit complaints and for admins to manage them, featuring Google Auth and Cloudinary storage.",
+  "requestFramePermissions": []
+}

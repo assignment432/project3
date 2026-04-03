@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --color-background: #0a0b0f;
+  --color-card: #12141c;
+  --color-primary: #3b82f6;
+  --color-pending: #eab308;
+  --color-resolved: #22c55e;
+  --color-rejected: #ef4444;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-white font-sans;
+  }
+}
+
+.glass {
+  @apply bg-white/5 backdrop-blur-lg border border-white/10;
+}
+
+.btn-primary {
+  @apply bg-primary hover:bg-primary/90 text-white font-medium py-2 px-4 rounded-lg transition-all active:scale-95;
+}
+
+.badge {
+  @apply px-2 py-1 rounded-full text-xs font-semibold uppercase tracking-wider;
+}
+
+.badge-pending { @apply bg-pending/20 text-pending border border-pending/30; }
+.badge-resolved { @apply bg-resolved/20 text-resolved border border-resolved/30; }
+.badge-rejected { @apply bg-rejected/20 text-rejected border border-rejected/30; }
